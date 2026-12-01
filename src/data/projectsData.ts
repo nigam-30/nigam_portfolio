@@ -280,10 +280,10 @@ export const projectsData: Project[] = [
     reports: [
       {
         label: "FileFlow Project Report",
-        filename: "FileFlow Report.pdf",
+        filename: "File_Flow_Project_Report.pdf",
         githubUrl:
           "https://github.com/nigam-30/fileflow/blob/main/FileFlow%20Report.pdf",
-        localUrl: "/reports/FileFlow Report.pdf",
+        localUrl: "/reports/File_Flow_Project_Report.pdf",
       },
     ],
   },
