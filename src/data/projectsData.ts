@@ -333,4 +333,100 @@ export const projectsData: Project[] = [
       },
     ],
   },
+  {
+    id: "diskleaf",
+    title: "DiskLeaf — Local-First Desktop LaTeX Studio",
+    secondaryLabel: "Desktop IDE",
+    category: "SYSTEMS & SOFTWARE",
+    shortDescription:
+      "A lightweight, server-independent LaTeX writer and compiler built with Tauri v2 (Rust), React, TypeScript, CodeMirror 6, KaTeX, and PDF.js, co-developed with Shravan Lingayat. Operates directly on the local filesystem across any drive without internet access, remote timeouts, or build clutter. Features dual-speed preview (<10 ms inline KaTeX + mhchem alongside vector PDF.js/WebView2 with bidirectional SyncTeX), zero-config multi-engine builds (pdflatex, xelatex, lualatex, tectonic, biber, synctex) isolated in .build/, FNV-1a fingerprinted local snapshots, and hardened backend security.",
+    stack: [
+      "Rust",
+      "Tauri v2",
+      "React",
+      "TypeScript",
+      "Zustand",
+      "CodeMirror 6",
+      "KaTeX",
+      "PDF.js",
+    ],
+    specs: [
+      { label: "Inline Math Preview", value: "<10 ms (KaTeX + mhchem)" },
+      { label: "Build Engines", value: "pdflatex / xelatex / lualatex / tectonic" },
+      { label: "Build Isolation", value: ".build/ Directory" },
+      { label: "Local Snapshots", value: "FNV-1a Fingerprinted" },
+      { label: "PDF Navigation", value: "Bidirectional SyncTeX" },
+      { label: "Security", value: "-no-shell-escape & Path Guards" },
+      { label: "State Management", value: "Zustand + Bounded Caches" },
+      { label: "Co-Developer", value: "Shravan Lingayat" },
+    ],
+    overview:
+      "DiskLeaf is a private, offline, local-first LaTeX IDE built with Tauri v2 (Rust) and React/TypeScript, co-developed with Shravan Lingayat. Designed as a fast, server-independent alternative to cloud LaTeX editors, it lets users create, import (.zip / .tex), edit, and compile LaTeX projects directly on any local drive without internet access, remote compile timeouts, or workspace clutter.",
+    problem:
+      "Cloud LaTeX editors require constant internet connectivity, impose compile timeouts and project limits, and store unpublished manuscripts on third-party servers. Meanwhile, traditional local LaTeX setups scatter auxiliary build artifacts across project directories and lack modern IDE ergonomics such as instant math previews and integrated snapshot versioning.",
+    architecture:
+      "Built on a Tauri v2 Rust backend paired with a React + TypeScript + Zustand frontend. The Rust core handles workspace authorization, canonicalized path guards, isolated multi-engine compilation inside .build/, and hardened ZIP import/export. The frontend integrates CodeMirror 6 for multi-tab editing, KaTeX + mhchem for sub-10 ms inline previews, and WebView2 / PDF.js for crisp vector PDF rendering with bidirectional SyncTeX.",
+    implementation:
+      "Implemented automatic toolchain detection for pdflatex, xelatex, lualatex, tectonic, biber, and synctex (with one-click Tectonic setup). Added a STEM equation palette and templates, clickable log diagnostics, preflight checks, and FNV-1a fingerprinted local snapshots (.diskleaf/snapshots/) with diff and restore. Enforced -no-shell-escape, canonicalized path validation, and bounded memory caches for sustained responsiveness.",
+    results:
+      "Delivered a fully offline, cross-engine desktop LaTeX studio with <10 ms inline math/chemistry preview, zero-clutter .build/ isolation, hardened filesystem security, and instant local snapshot diff/restore.",
+    github: "https://github.com/nigam-30/Disk-Leaf",
+    reports: [
+      {
+        label: "DiskLeaf Project Report",
+        filename: "DiskLeaf_Project_Report.pdf",
+        githubUrl:
+          "https://github.com/nigam-30/Disk-Leaf/blob/main/DiskLeaf_Project_Report.pdf",
+        localUrl: "/reports/DiskLeaf_Project_Report.pdf",
+      },
+    ],
+  },
+  {
+    id: "aeromemory",
+    title: "AeroMemory — Dual-Platform, Zero-Bloat Memory Optimizer",
+    secondaryLabel: "Windows & Android",
+    category: "SYSTEMS & SOFTWARE",
+    shortDescription:
+      "A lightweight, 100% offline RAM optimization suite built with Rust + Tauri v2 for Windows and Kotlin + WebView for Android. Trims idle desktop RAM from ~4 GB down to ~1.2 GB on 8 GB systems while keeping its own footprint near zero. Features a direct NT Kernel engine (NtSetSystemInformation, EmptyWorkingSet, SetSystemFileCacheSize) with Condvar-parked Auto-Pilot on Windows, and a non-root 1.24 MiB Play Protect-compliant APK with WorkManager scheduling on Android.",
+    stack: [
+      "Rust",
+      "Tauri v2",
+      "Win32 / NT Kernel API",
+      "Kotlin",
+      "Android SDK",
+      "WorkManager",
+      "WebView2",
+      "HTML / CSS / JS",
+    ],
+    specs: [
+      { label: "Desktop RAM Trim", value: "~4 GB → ~1.2 GB (8 GB sys)" },
+      { label: "Windows Engine", value: "Direct NT Kernel API" },
+      { label: "Android APK Size", value: "1.24 MiB (R8-Shrunk)" },
+      { label: "Android Idle RAM", value: "0 MB (WorkManager)" },
+      { label: "Global Hotkey", value: "Ctrl + Shift + M" },
+      { label: "Telemetry & Network", value: "Zero (100% Offline)" },
+      { label: "Signing & Packaging", value: "NSIS + 2048-bit RSA APK" },
+      { label: "License", value: "GPL-3.0" },
+    ],
+    overview:
+      "AeroMemory is a dual-platform, 100% offline memory optimization suite targeting resource-constrained Windows desktops and Android devices. Combining a Rust + Tauri v2 Windows application (rust-memory-cleaner) with a native Kotlin + WebView Android app (aeromemory-android), it eliminates background memory bloat while keeping its own runtime footprint near zero.",
+    problem:
+      "Background processes, browser WebView trees, and OS standby/file caches routinely consume ~4 GB of RAM at idle on 8 GB Windows machines, while many existing 'memory boosters' run heavy Electron UIs, bundle adware/telemetry, or abuse invasive Android Accessibility Services.",
+    architecture:
+      "On Windows, the Rust backend invokes direct NT Kernel and Win32 APIs (NtSetSystemInformation, EmptyWorkingSet, SetSystemFileCacheSize) alongside a Condvar-parked Auto-Pilot thread and recursive trim_self_tree() across child msedgewebview2.exe processes. On Android, a non-root Kotlin architecture pairs ActivityManager and /proc/meminfo telemetry with battery-aware WorkManager scheduling.",
+    implementation:
+      "Implemented process exclusion lists, a Ctrl + Shift + M global hotkey, and system tray middle-click quick-clean on Windows. Built the Android client as a Play Protect-compliant 1.24 MiB R8-shrunk APK offering 1-tap App Info force-stop shortcuts without Accessibility Services. Packaged as an NSIS Windows installer (AeroMemory_1.0.1_x64-setup.exe) and a 2048-bit RSA-signed Android APK (aero_memory_android_V1.0.1.apk) under GPL-3.0.",
+    results:
+      "Reduced idle Windows desktop RAM usage from ~4 GB down to ~1.2 GB on 8 GB systems with negligible self-overhead, and achieved 0 MB idle background RAM on Android via WorkManager with zero network calls or telemetry.",
+    github: "https://github.com/nigam-30/aero-memory",
+    reports: [
+      {
+        label: "AeroMemory Project Report",
+        filename: "Aero_Memory_Project_Report.pdf",
+        githubUrl:
+          "https://github.com/nigam-30/aero-memory/blob/main/Aero_Memory_Project_Report.pdf",
+        localUrl: "/reports/Aero_Memory_Project_Report.pdf",
+      },
+    ],
+  },
 ];
