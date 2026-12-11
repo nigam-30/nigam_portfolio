@@ -40,40 +40,51 @@ export interface Project {
 
 export const projectsData: Project[] = [
   {
-    id: "design-of-a-modular-digital-data-monitoring-unit",
-    title: "Design of a Modular Digital Data Monitoring Unit",
-    secondaryLabel: "FPGA IP Core",
+    id: "digital-data-monitoring-unit",
+    title: "Digital Data Monitoring Unit",
+    secondaryLabel: "RTL-to-GDSII IP",
     category: "HARDWARE / VLSI",
     shortDescription:
-      "A synthesizable 8-bit digital monitoring IP in Verilog HDL engineered for real-time sensor anomaly detection without CPU polling overhead. Features a 3-state Moore FSM (IDLE, ALARM, COOLDOWN), configurable signed/unsigned threshold comparators, sticky alarm assertion, and a fault-value capture register. Integrated with an AMBA APB4 memory-mapped slave interface for microprocessor control and verified on Xilinx Spartan-7 FPGA at 100 MHz (+6.720 ns WNS) with timing closure in Xilinx Vivado.",
+      "Built a modular, synthesizable hardware monitoring IP that continuously inspects 8-bit sensor streams in real time to detect threshold violations without CPU polling overhead, progressing across two phases:\n\nPhase 1 — Standalone DEMU Core (data_monitor): Implemented combinational unsigned/signed two's-complement threshold comparison, a deterministic 3-state FSM (idle_state, alarm_state, cooldown_state), sticky alarm latching, and fault-value capture.\nPhase 2 — AMBA APB4 SoC Integration (apb_demu_wrapper): Wrapped the core in a zero-wait-state 32-bit AMBA APB4 slave interface (0x00–0x0C memory-mapped registers) enabling firmware-configurable thresholds, mode switching, fault readback, and auto-clearing alarm acknowledgement.\nEnd-to-End Open-Source RTL-to-GDSII Flow: Verified behavioral waveforms in Icarus Verilog & GTKWave, synthesized gate-level netlists and schematics in Yosys, and ran full physical design (floorplanning, placement, clock tree synthesis, routing, multi-corner STA, Magic DRC, and GDSII stream-out) in OpenLane 2.3.10, OpenROAD, and KLayout targeting SkyWater 130nm (sky130A).\nSilicon Signoff Results (100 MHz / 10 ns clock target, 0 DRC errors):\nPhase 1 (data_monitor): 144 standard cells · 3,778.16 µm² die area · +1.70 ns worst setup slack · 0.360 mW nominal power\nPhase 2 (apb_demu_wrapper): 406 standard cells · 14,400 µm² (120 × 120 µm, 112 IO pins) · +0.98 ns worst setup slack · 0.247 mW nominal power",
     stack: [
       "Verilog HDL",
+      "RTL Design",
       "AMBA APB4",
-      "Moore FSM",
-      "Xilinx Vivado",
-      "Spartan-7 FPGA",
-      "Vivado XSim",
+      "SoC IP Integration",
+      "Digital Verification",
+      "Icarus Verilog",
+      "VVP",
+      "GTKWave",
+      "Yosys",
+      "OpenLane 2",
+      "OpenROAD",
+      "Magic VLSI",
+      "KLayout",
+      "SkyWater 130nm (sky130A)",
+      "RTL-to-GDSII",
+      "Static Timing Analysis (STA)",
+      "DRC / LVS",
     ],
     specs: [
       { label: "Architecture", value: "8-bit Modular Core" },
-      { label: "Bus Protocol", value: "AMBA APB4 Slave" },
+      { label: "Bus Protocol", value: "AMBA APB4 Slave (0x00–0x0C)" },
+      { label: "Target Process", value: "SkyWater 130nm (sky130A)" },
       { label: "Target Frequency", value: "100 MHz (10 ns)" },
-      { label: "Worst Negative Slack", value: "+6.720 ns WNS" },
-      { label: "Core Slice LUTs", value: "52 LUTs (<1%)" },
-      { label: "Slice Registers", value: "23 Registers (<1%)" },
-      { label: "Memory Registers", value: "5 Memory-Mapped Regs" },
-      { label: "Target FPGA", value: "Xilinx Spartan-7" },
+      { label: "Phase 1 Signoff", value: "144 cells · 3,778.16 µm² · +1.70 ns" },
+      { label: "Phase 2 Signoff", value: "406 cells · 14,400 µm² · +0.98 ns" },
+      { label: "Nominal Power", value: "0.360 mW (P1) / 0.247 mW (P2)" },
+      { label: "Physical Signoff", value: "0 DRC errors (Magic / KLayout)" },
     ],
     overview:
-      "The Digital Data Monitoring Unit is a modular RTL-based hardware monitoring IP designed to continuously monitor 8-bit sensor data and detect threshold violations in real time. Rather than relying on CPU software polling which risks missing transient microsecond spikes, the hardware IP provides continuous hardware-level event tracking, programmable threshold comparison, sticky alarm behavior, and immediate software acknowledgement.",
+      "The Digital Data Monitoring Unit is a modular RTL-based hardware monitoring IP designed to continuously monitor 8-bit sensor streams in real time and detect threshold violations without CPU polling overhead, progressing from a standalone core (data_monitor) to an AMBA APB4 SoC peripheral (apb_demu_wrapper) through full SkyWater 130nm (sky130A) GDSII signoff.",
     problem:
       "Software polling in embedded systems can overlook rapid transient spikes when the CPU is servicing higher-priority interrupts or running heavy loops. Traditional alarms also lack diagnostics, as alerting that an anomaly occurred does not preserve the exact sensor value responsible. This IP addresses this by locking the offending reading into a dedicated fault capture register and asserting an immediate hardware-level alarm.",
     architecture:
-      "Phase 1 established an 8-bit RTL core driven by a 3-state Moore Finite State Machine (IDLE, ALARM, COOLDOWN) featuring dual-mode (signed/unsigned) magnitude comparators, a sticky alarm register, and a fault-value latch. Phase 2 wrapped the core into an AMBA APB4 slave interface with 5 memory-mapped registers (0x00 CONTROL, 0x04 SENSOR_DATA, 0x08 THRESHOLD, 0x0C STATUS/ALARM, 0x10 FAULT_CAPTURE) allowing microprocessor configuration and software acknowledgement.",
+      "Phase 1 established an 8-bit RTL core (data_monitor) driven by a deterministic 3-state FSM (idle_state, alarm_state, cooldown_state) featuring combinational unsigned/signed two's-complement threshold comparison, sticky alarm latching, and fault-value capture. Phase 2 wrapped the core in a zero-wait-state 32-bit AMBA APB4 slave interface (apb_demu_wrapper) with memory-mapped registers (0x00–0x0C) enabling firmware-configurable thresholds, mode switching, fault readback, and auto-clearing alarm acknowledgement.",
     implementation:
-      "Implemented in modular, synthesizable Verilog HDL. Verified through cycle-accurate testbenches covering bus read/write transfers across PCLK, PRESETn, PADDR, PWRITE, PSEL, PENABLE, PWDATA, PRDATA, and PREADY. Verified synthesis and timing implementation targeting Xilinx Spartan-7 fabric using Vivado Design Suite, extracting gate-level utilization and cell metrics.",
+      "Implemented in modular, synthesizable Verilog HDL. Verified behavioral waveforms in Icarus Verilog (VVP) & GTKWave, synthesized gate-level netlists and schematics in Yosys, and ran full physical design (floorplanning, placement, clock tree synthesis, routing, multi-corner STA, Magic DRC, and GDSII stream-out) in OpenLane 2.3.10, OpenROAD, and KLayout targeting SkyWater 130nm (sky130A).",
     results:
-      "Synthesized and targeted to Xilinx Spartan-7 fabric. The complete APB4-wrapped peripheral utilizes only 52 Slice LUTs and 23 Slice Registers (<1% of Spartan-7 xc7s15). Timing analysis under a 100 MHz clock constraint (10 ns period) verified positive Worst Negative Slack of +6.720 ns and zero Total Negative Slack (TNS).",
+      "Achieved silicon signoff at a 100 MHz (10 ns) clock target with 0 DRC errors across both phases: Phase 1 (data_monitor) reached 144 standard cells, 3,778.16 µm² die area, +1.70 ns worst setup slack, and 0.360 mW nominal power; Phase 2 (apb_demu_wrapper) reached 406 standard cells, 14,400 µm² (120 × 120 µm, 112 IO pins), +0.98 ns worst setup slack, and 0.247 mW nominal power.",
     technicalSections: [
       {
         title: "Elaborated RTL Datapath & Bus Wrapper",
@@ -113,21 +124,21 @@ export const projectsData: Project[] = [
       },
     ],
     github:
-      "https://github.com/nigam-30/Design-of-a-Modular-Digital-Data-Monitoring-Unit",
+      "https://github.com/nigam-30/Digital-Data-Monitoring-Unit",
     reports: [
       {
-        label: "Digital Data Monitor Phase 1 Report",
-        filename: "Digital_data_monitor_Phase_1_report.pdf",
+        label: "Digital Data Monitoring Unit Phase 1 Report",
+        filename: "Digital_Data_Monitoring_Unit_Phase_1_Report.pdf",
         githubUrl:
-          "https://github.com/nigam-30/Design-of-a-Modular-Digital-Data-Monitoring-Unit/blob/main/Digital_data_monitor_Phase_1_report.pdf",
-        localUrl: "/reports/Digital_data_monitor_Phase_1_report.pdf",
+          "https://github.com/nigam-30/Digital-Data-Monitoring-Unit/blob/main/Digital_Data_Monitoring_Unit_Phase_1_Report.pdf",
+        localUrl: "/reports/Digital_Data_Monitoring_Unit_Phase_1_Report.pdf",
       },
       {
-        label: "Digital Data Monitor Phase 2 Report",
-        filename: "Digital_data_monitor_Phase_2_Report.pdf",
+        label: "Digital Data Monitoring Unit Phase 2 Report",
+        filename: "Digital_Data_Monitoring_Unit_Phase_2_Report.pdf",
         githubUrl:
-          "https://github.com/nigam-30/Design-of-a-Modular-Digital-Data-Monitoring-Unit/blob/main/Digital_data_monitor_Phase_2_Report.pdf",
-        localUrl: "/reports/Digital_data_monitor_Phase_2_Report.pdf",
+          "https://github.com/nigam-30/Digital-Data-Monitoring-Unit/blob/main/Digital_Data_Monitoring_Unit_Phase_2_Report.pdf",
+        localUrl: "/reports/Digital_Data_Monitoring_Unit_Phase_2_Report.pdf",
       },
     ],
   },

@@ -46,7 +46,7 @@ export default function Projects() {
                 </h3>
 
                 {/* Concise Description */}
-                <p className="text-portfolio-textSecondary text-sm sm:text-base leading-relaxed font-normal">
+                <p className="text-portfolio-textSecondary text-sm sm:text-base leading-relaxed font-normal whitespace-pre-line">
                   {project.shortDescription}
                 </p>
 

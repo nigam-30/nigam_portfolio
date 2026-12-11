@@ -12,10 +12,10 @@ interface RepoItem {
 
 const repos: RepoItem[] = [
   {
-    name: "Design-of-a-Modular-Digital-Data-Monitoring-Unit",
-    url: "https://github.com/nigam-30/Design-of-a-Modular-Digital-Data-Monitoring-Unit",
+    name: "Digital-Data-Monitoring-Unit",
+    url: "https://github.com/nigam-30/Digital-Data-Monitoring-Unit",
     description:
-      "Design of a Modular Digital Data Monitoring Unit with Moore FSM, AMBA APB4 slave interface, and Xilinx Spartan-7 FPGA timing closure.",
+      "Modular, synthesizable 8-bit hardware monitoring IP with AMBA APB4 SoC integration and full SkyWater 130nm (sky130A) RTL-to-GDSII signoff via OpenLane 2.",
     language: "Verilog",
     langColor: "#84b6d4",
   },

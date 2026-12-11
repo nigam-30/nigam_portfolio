@@ -75,7 +75,7 @@ export default function ProjectDetailPage({
             {project.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-portfolio-textSecondary leading-relaxed max-w-4xl font-normal">
+          <p className="text-base sm:text-lg text-portfolio-textSecondary leading-relaxed max-w-4xl font-normal whitespace-pre-line">
             {project.shortDescription}
           </p>
 
