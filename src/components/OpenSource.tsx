@@ -23,7 +23,7 @@ const repos: RepoItem[] = [
     name: "pipelined_processor",
     url: "https://github.com/nigam-30/pipelined_processor",
     description:
-      "Synthesizable 8-bit RISC processor with 3-stage pipeline (Fetch, Decode, Execute), hazard detection unit, and Vivado XSim verification.",
+      "8-bit, 3-stage (IF → ID → EX) pipelined RISC processor in Verilog HDL with EX-to-ID forwarding, Yosys LEC, Sky130 GLS, and signoff-clean GDSII via OpenLane 2.",
     language: "Verilog",
     langColor: "#84b6d4",
   },
